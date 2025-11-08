@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Apex Agency</title>
+    <style>
+        /* ============================================================= */
+        /* ====================== GLOBAL RESET ======================== */
+        /* ============================================================= */
+        *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background:#f4f7fc; color:#222; line-height:1.6; }
+        a { text-decoration:none; color:inherit; }
+        ul { list-style:none; }
+
+        /* ============================================================= */
+        /* ====================== TYPOGRAPHY ========================= */
+        /* ============================================================= */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap');
+        h1,h2,h3 { font-weight:700; }
+        .section-title { font-size:2.2rem; margin-bottom:1rem; position:relative; }
+        .section-title::after { content:''; width:60px; height:4px; background:#5e3fff; display:block; margin-top:8px; border-radius:2px; }
+
+        /* ============================================================= */
+        /* ====================== HEADER & NAV ======================= */
+        /* ============================================================= */
+        header {
+            position:fixed; top:0; left:0; width:100%; z-index:999;
+            background:rgba(255,255,255,0.85); backdrop-filter:blur(12px);
+            box-shadow:0 2px 15px rgba(0,0,0,.08);
+            transition:transform .4s cubic-bezier(.2,.8,.4,1);
+        }
+        header.hidden { transform:translateY(-100%); }
+        .nav-container { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:auto; padding:1rem 2rem; }
+        .logo { font-size:1.8rem; font-weight:700; color:#5e3fff; opacity:0; animation:fadeIn .8s forwards; }
+        @keyframes fadeIn { to { opacity:1; } }
+
+        nav ul { display:flex; gap:2rem; }
+        nav a {
+            position:relative; font-weight:500; transition:.3s;
+        }
+        nav a::after {
+            content:''; position:absolute; bottom:-6px; left:0; width:0; height:2px;
+            background:#5e3fff; transition:.3s;
+        }
+        nav a:hover::after, nav a.active::after { width:100%; }
+
+        .hamburger { display:none; cursor:pointer; }
+        .hamburger span { display:block; width:25px; height:3px; background:#222; margin:5px 0; transition:.3s; }
+
+        /* ============================================================= */
+        /* ====================== HERO SECTION ======================= */
+        /* ============================================================= */
+        .hero {
+            min-height:100vh; display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg, #5e3fff 0%, #a29bfe 100%);
+            color:#fff; text-align:center; position:relative; overflow:hidden;
+        }
+        .hero::before {
+            content:''; position:absolute; inset:0;
+            background:radial-gradient(circle at 30% 70%, rgba(255,255,255,.2), transparent 50%);
+            animation:pulse 8s infinite;
+        }
+        @keyframes pulse { 0%,100% { opacity:.4; } 50% { opacity:.8; } }
+        .hero-content { max-width:800px; padding:2rem; animation:slideUp .9s ease-out; }
+        @keyframes slideUp { from { transform:translateY(60px); opacity:0; } to { transform:none; opacity:1; } }
+        .hero h1 { font-size:3.5rem; margin-bottom:1rem; }
+        .hero p { font-size:1.2rem; margin-bottom:2rem; opacity:.9; }
+        .btn {
+            display:inline-block; padding:.9rem 2rem; background:#fff; color:#5e3fff;
+            border-radius:50px; font-weight:600; transition:.3s; box-shadow:0 4px 15px rgba(0,0,0,.1);
+        }
+        .btn:hover { transform:translateY(-4px); box-shadow:0 8px 25px rgba(0,0,0,.15); }
+
+        /* ============================================================= */
+        /* ====================== COMMON SECTIONS ==================== */
+        /* ============================================================= */
+        section { padding:5rem 2rem; max-width:1200px; margin:auto; }
+        .cards { display:grid; gap:2rem; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); margin-top:3rem; }
+        .card {
+            background:rgba(255,255,255,.7); backdrop-filter:blur(10px);
+            border-radius:16px; padding:2rem; box-shadow:0 8px 25px rgba(0,0,0,.08);
+            transition:transform .4s, box-shadow .4s;
+        }
+        .card:hover { transform:translateY(-12px); box-shadow:0 16px 35px rgba(0,0,0,.12); }
+        .card i { font-size:2.5rem; color:#5e3fff; margin-bottom:1rem; }
+
+        footer {
+            background:#222; color:#ddd; text-align:center; padding:2rem;
+            font-size:.9rem;
+        }
+
+        /* ============================================================= */
+        /* ====================== MOBILE MENU ========================= */
+        /* ============================================================= */
+        @media (max-width:768px) {
+            .hamburger { display:block; }
+            nav ul { position:fixed; top:70px; right:-100%; width:70%; height:calc(100vh - 70px);
+                    background:#fff; flex-direction:column; align-items:center; justify-content:start;
+                    padding-top:3rem; transition:.4s; box-shadow:-5px 0 15px rgba(0,0,0,.1); }
+            nav ul.show { right:0; }
+            nav a { font-size:1.1rem; padding:.8rem 0; }
+        }
+
+        /* ============================================================= */
+        /* ====================== SCROLL INDICATOR =================== */
+        /* ============================================================= */
+        .scroll-indicator {
+            position:fixed; bottom:20px; right:20px; width:50px; height:50px;
+            background:#5e3fff; color:#fff; border-radius:50%; display:flex;
+            align-items:center; justify-content:center; font-size:1.5rem;
+            opacity:0; transition:.3s; cursor:pointer; z-index:99;
+        }
+        .scroll-indicator.show { opacity:1; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ====================== HEADER ====================== -->
+<header>
+    <div class="nav-container">
+        <div class="logo">Apex<span style="color:#222;">Agency</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger" onclick="this.classList.toggle('active');document.querySelector('nav ul').classList.toggle('show')">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</header>
+
+<!-- ====================== HERO ====================== -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to Apex Agency</h1>
+        <p>We craft digital experiences that elevate brands and drive results.</p>
+        <a href="#services" class="btn">Explore Services</a>
+    </div>
+</section>
+
+<!-- ====================== SERVICES PREVIEW ====================== -->
+<section id="services">
+    <h2 class="section-title">What We Do</h2>
+    <div class="cards">
+        <div class="card">
+            <i class="fas fa-palette"></i>
+            <h3>Branding & Design</h3>
+            <p>Unique visual identities that resonate with your audience.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-code"></i>
+            <h3>Web Development</h3>
+            <p>Fast, responsive, and SEO-friendly websites built to convert.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Digital Marketing</h3>
+            <p>Strategic campaigns that boost traffic and ROI.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ====================== FOOTER ====================== -->
+<footer>
+    <p>© 2025 Apex Agency – All Rights Reserved.</p>
+</footer>
+
+<!-- ====================== SCROLL TO TOP ====================== -->
+<div class="scroll-indicator" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<script>
+    // Header hide/show on scroll
+    let last = 0;
+    window.addEventListener('scroll', () => {
+        const current = window.scrollY;
+        document.querySelector('header').classList.toggle('hidden', current > last && current > 100);
+        document.querySelector('.scroll-indicator').classList.toggle('show', current > 500);
+        last = current;
+    });
+</script>
+</body>
+</html>
